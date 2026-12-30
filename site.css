@@ -241,6 +241,16 @@ header .logo{white-space:nowrap}
 [data-theme=dark] .folder:nth-child(3){--back:#222c34;--front:#151d24}
 [data-theme=dark] .file img{border-color:var(--metal);box-shadow:0 2px 8px #0009}
 [data-theme=dark] .file span{border-color:#ffffff17}
+/* Limit dimming to previews, leaving the viewer and article photos untouched. */
+[data-theme=dark] :is(.folder,.frame,.print) img{filter:brightness(.82)}
+[data-theme=dark] :is(.folder,.frame,.print):focus-visible img{filter:none}
+@media (hover:hover){
+  [data-theme=dark] :is(.folder,.frame,.print):hover img{filter:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  [data-theme=dark] :is(.frame,.print) img{transition:filter .24s ease}
+  [data-theme=dark] .file img{transition:transform .42s ease,filter .24s ease}
+}
 [data-theme=dark] #viewer button{color:white}
 [data-theme=dark] #viewer::backdrop{background:#000;backdrop-filter:none}
 
