@@ -34,8 +34,8 @@
     const rest=item.photos.slice(1).map(p=>`<figure><img loading="lazy" src="${asset(p.id)}" alt="${escapeText(p.caption)}"></figure>`).join('')
     data.posts.push([id,date.replaceAll('-','.'),title,group,covers[0]??0,html+rest])
    }else if(page==='gallery'&&kind==='album'&&item.photos.length){
-    const ids=item.photos.map(p=>12+data.images.push(asset(p.id))-1)
-    data.albums.push([id,title,category||'Album',ids,item.photos.map((p,i)=>escapeText(p.caption||'Photo '+(i+1)))])
+    const ids=item.photos.map(p=>12+data.images.push(asset(p.id)+(p.pixels?'&size=thumb':''))-1)
+    data.albums.push([id,title,category||'Album',ids,item.photos.map((p,i)=>escapeText(p.caption||'Photo '+(i+1))),item.photos.map(p=>asset(p.id))])
    }else if(page==='work'||page==='experience'){
     const group=document.querySelector('template[data-key="'+CSS.escape(kind)+'"]')
     if(!group)continue
@@ -62,7 +62,7 @@
   for(const name of scripts.filter(Boolean)){
     await new Promise(resolve=>{
      const s=document.createElement('script')
-     s.src=name+'.js'
+     s.src=name+'.js'+(name==='gallery'?'?v=full1':'')
      s.onload=s.onerror=resolve
      document.body.append(s)
     })

@@ -361,3 +361,5 @@ body[data-page=home] main{padding-bottom:52px}
 .reading article pre{overflow:auto;padding:12px;border:var(--line)}
 .reading article,.records,.postlist strong{overflow-wrap:anywhere}
 .reading article a,.records a{text-decoration:underline}
+
+#viewer .original{position:absolute;top:-42px;left:0;color:#eee;padding:4px 12px;border:1px solid #ffffff55;border-radius:20px;font:15px/1.7 Georgia}

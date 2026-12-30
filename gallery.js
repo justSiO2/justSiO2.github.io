@@ -23,7 +23,10 @@ watch(key=>{
 function slide(step){
   const ids=album[3]
   position=(position+step+ids.length)%ids.length
-  large.src=images[ids[position]]
+  const full=album[5]?.[position]||images[ids[position]]
+  large.src=full
+  const original=viewer.querySelector('.original')
+  if(original)original.href=full
   large.alt=localized(album[4][position])
   viewer.querySelector('output').textContent=large.alt+'　'+(position+1)+' / '+ids.length
   if(step&&!reduce.matches)large.animate([{opacity:.25,transform:'translateX('+step*25+'px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'})
