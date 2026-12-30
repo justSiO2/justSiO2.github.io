@@ -205,16 +205,42 @@ header .logo{white-space:nowrap}
 [data-theme=dark] :is(.news a+a,.work,.entry,.postlist a){border-color:#26292c;border-style:solid;border-width:1px 0 0}
 [data-theme=dark] .tag span{background:#162a22;color:#aedbbf}
 [data-theme=dark] blockquote{background:var(--panel);color:#d2d8d5}
-[data-theme=dark] .wire path{stroke:#9b9383}
-[data-theme=dark] :is(.mat,.print){background:#191c1e;box-shadow:0 0 0 1px #ffffff24}
-[data-theme=dark] .mat{border:4px solid #3c3932}
-[data-theme=dark] .frame:nth-child(2) .mat{border-color:#32473e}
-[data-theme=dark] .collection :is(.frame,.print,.file){color:#e2dfd6}
-[data-theme=dark] .folder{--back:#283c34;--front:#1e3029}
-[data-theme=dark] .folder:nth-child(2){--back:#473c33;--front:#332c25}
-[data-theme=dark] .folder:nth-child(3){--back:#2a3844;--front:#212c37}
-[data-theme=dark] .file img{border-color:#414549}
-[data-theme=dark] .file span{border-color:#ffffff27}
+/* Night gallery — charcoal mounts, smoked metal and aged brass */
+[data-theme=dark] .collection{
+  --mount:#0e1112;
+  --metal:#282e2e;
+  --cord:#514b40;
+}
+[data-theme=dark] .wire path{stroke:var(--cord)}
+[data-theme=dark] .frame::before{
+  background:radial-gradient(circle at 35% 25%,#b59565,#614a33 55%,#271e17);
+  box-shadow:0 2px 4px #000b;
+}
+[data-theme=dark] .mat{
+  background:var(--mount);
+  border:3px solid var(--metal);
+  border-top-color:#3a4140;border-bottom-color:#1e2424;
+  box-shadow:inset 0 0 0 1px #050606,0 0 0 1px #171a1a;
+}
+[data-theme=dark] .collection :is(.frame,.print,.file){color:#bec5c2}
+[data-theme=dark] :is(.caption,.file span) svg{color:#87aa98}
+[data-theme=dark] .peg::before{background:var(--cord);height:1px}
+[data-theme=dark] .print{
+  background:linear-gradient(145deg,#171b1c,var(--mount) 78%);
+  box-shadow:inset 0 0 0 1px var(--metal),inset 0 2px #ffffff09;
+  border-radius:3px;
+}
+[data-theme=dark] .print::after{
+  background:linear-gradient(90deg,#392d21,#886e4a 17%,#665035 75%,#372a20);
+  box-shadow:0 2px 4px #0009;
+}
+[data-theme=dark] :is(.print,.mat) img{outline:1px solid #0009;outline-offset:-1px}
+[data-theme=dark] .collection :is(.print,.caption,.file) small{color:#89968f}
+[data-theme=dark] .folder{--back:#202d27;--front:#14201b}
+[data-theme=dark] .folder:nth-child(2){--back:#342d27;--front:#231e1b}
+[data-theme=dark] .folder:nth-child(3){--back:#222c34;--front:#151d24}
+[data-theme=dark] .file img{border-color:var(--metal);box-shadow:0 2px 8px #0009}
+[data-theme=dark] .file span{border-color:#ffffff17}
 [data-theme=dark] #viewer button{color:white}
 [data-theme=dark] #viewer::backdrop{background:#000;backdrop-filter:none}
 
