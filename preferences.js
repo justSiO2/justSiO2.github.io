@@ -9,7 +9,7 @@ const preferences = (() => {
     try {localStorage.setItem('jc.'+key,value)} catch {}
   }
   function init(){
-    root.lang = read('lang')==='en'?'en':'zh-CN'
+    root.lang = read('lang')==='zh-CN'?'zh-CN':'en'
     root.dataset.theme = read('theme') || (scheme.matches?'dark':'light')
   }
   init()

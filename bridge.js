@@ -58,7 +58,8 @@
   }
  }finally{
   clearTimeout(timer)
-  for(const name of scripts){
+  if(page==='home')window.localizeContent?.(document.querySelector('main'))
+  for(const name of scripts.filter(Boolean)){
     await new Promise(resolve=>{
      const s=document.createElement('script')
      s.src=name+'.js'

@@ -1,11 +1,18 @@
-function draw(el,k=0){
+function draw(el,k=0,night=false){
 let c=el.getContext('2d');el.width=1800;el.height=1020;c.scale(3,3)
 let {exp,sin,cos,pow}=Math,seed=79,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function stroke(points,color,w){c.strokeStyle=color;c.lineWidth=w;c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.stroke()}
 let x0=[417,236,340][k],y0=[90,99,55][k]
-c.fillStyle=['#cb8b46','#e19b63','#bbc4c2'][k];c.beginPath();c.arc(x0,y0,29,0,7);c.fill()
+if(night){
+  x0=378;y0=75
+  const glow=c.createRadialGradient(x0,y0,17,x0,y0,104)
+  glow.addColorStop(0,'#ffedbd45')
+  glow.addColorStop(1,'#ffedbd00')
+  c.fillStyle=glow;c.fillRect(0,0,600,340)
+}
+c.fillStyle=night?'#ffedc6':['#cb8b46','#e19b63','#bbc4c2'][k];c.beginPath();c.arc(x0,y0,night?19:29,0,7);c.fill()
 for(let j=0;j<3;j++){
-let col=[['#749a79','#326d4b','#124834'],['#bb9177','#98604d','#593e32'],['#8895a7','#465d7c','#182c46']][k][j]
+let col=night?['#91b7ac','#548e87','#29585d'][j]:[['#749a79','#326d4b','#124834'],['#bb9177','#98604d','#593e32'],['#8895a7','#465d7c','#182c46']][k][j]
 for(let l=0;l<43;l++){
 let t=l/43,p=[]
 for(let x=4;x<598;x+=1){
@@ -16,7 +23,12 @@ let y=239+j*13-(h+noise*e)*(1-t)*pow(e,.47)+sin(x/58+j)*5*e
 p.push([x,y])}
 stroke(p,col,l===0?1:.47)
 }}
-for(let i=0;i<560;i++){let x=rand()*550+25,y=rand()**2*56;if(y<55*sin(Math.PI*x/600)**3)stroke([[x,274+y],[x+rand()*37,274+y]],'#52757399',rand()*.72)}
+for(let i=0;i<560;i++){let x=rand()*550+25,y=rand()**2*56;if(y<55*sin(Math.PI*x/600)**3)stroke([[x,274+y],[x+rand()*37,274+y]],night?'#9bcaca70':'#52757399',rand()*.72)}
+if(night)for(let i=0;i<44;i++){
+  const y=rand()*37
+  const x=x0+(rand()-.5)*(12+y*.85)
+  stroke([[x,274+y],[x+rand()*14,274+y]],'#fdd99c99',rand()*.85)
+}
 }
 let icons={about:'M4 21a8 8 0 0116 0M12 3a4 4 0 1 0 .01 0',news:'M5 3h16v16q0 2-2 2H4q-2 0-2-2V7h3v12M9 8h8M9 12h8M9 16h5',work:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',experience:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 5 20 0M12 13v3',file:'M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h7',camera:'M2 7h5l2-3h6l2 3h5v14H2zM12 10a4 4 0 1 0 .01 0',water:'M2 6q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 18q5-4 10 0t10 0',chart:'M3 3v18h19M7 16l5-7 4 3 5-8'}
 
