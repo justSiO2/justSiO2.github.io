@@ -48,7 +48,7 @@
       theme.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+icon+'</svg>'
     }
     translate(document.body)
-    if(document.querySelector('#viewer[open]'))slide(0)
+    document.querySelector('#viewer[open]')?.refreshPhoto()
   }
   language.onclick=()=>{
     const anchor=document.elementFromPoint(innerWidth*.6,Math.min(155,innerHeight/2))?.closest('article,.entry,.news,h2,p')

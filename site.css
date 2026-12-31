@@ -323,7 +323,7 @@ body>header .preferences button:hover,html[data-theme=dark] header .preferences 
 }
 @media(max-width:365px){header nav a{padding:0 3px}header .logo{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){
- nav.ready .nav-line{transition:transform .3s ease-out,width .32s ease}
+ nav.ready .nav-line{transition:transform .44s cubic-bezier(.22,.8,.23,1),width .44s cubic-bezier(.22,.8,.23,1)}
  header :is(a,button),.actions a{transition:background-color .22s,color .22s,transform .18s}
  .actions a:active{transform:scale(.94)}
  :is(header,.actions,.meta,.frame,.folder) svg:not(.wire){transform-origin:center;transform-box:fill-box}
@@ -415,16 +415,7 @@ main.updates{max-width:960px}
 }
 
 
-/* Keep the glass bar steady across documents and move only the active line. */
+/* Keep the glass bar steady across sections and move only the active line. */
 html{scrollbar-gutter:stable}
 body>header nav a.active svg:not(.wire){animation:none}
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  body>header{view-transition-name:topbar}
-  header .nav-line{view-transition-name:nav-line}
-  ::view-transition-group(root){animation-duration:160ms}
-  ::view-transition-group(topbar){animation:none;z-index:1}
-  ::view-transition-old(topbar),::view-transition-old(nav-line){display:none}
-  ::view-transition-new(topbar),::view-transition-new(nav-line){animation:none;mix-blend-mode:normal}
-  ::view-transition-group(nav-line){z-index:2;animation-duration:240ms;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
-}
+#section{display:contents}

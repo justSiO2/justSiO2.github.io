@@ -32,7 +32,7 @@ if(night)for(let i=0;i<44;i++){
 }
 let icons={about:'M4 21a8 8 0 0116 0M12 3a4 4 0 1 0 .01 0',news:'M5 3h16v16q0 2-2 2H4q-2 0-2-2V7h3v12M9 8h8M9 12h8M9 16h5',work:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',experience:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 5 20 0M12 13v3',file:'M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h7',camera:'M2 7h5l2-3h6l2 3h5v14H2zM12 10a4 4 0 1 0 .01 0',water:'M2 6q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 18q5-4 10 0t10 0',chart:'M3 3v18h19M7 16l5-7 4 3 5-8'}
 
-const page = document.body.dataset.page
+let page = document.body.dataset.page
 const items = ['about','news','work','experience','blog','gallery']
 const links = items.map((id,i)=>{
   const url = id+'.html'
@@ -41,8 +41,10 @@ const links = items.map((id,i)=>{
   return `<a href="${url}" data-icon="${icon}">${title}</a>`
 })
 document.querySelector('nav').innerHTML=links.join('')+'<span class="nav-line" aria-hidden="true"></span>'
-document.querySelectorAll('[data-icon]').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="${icons[a.dataset.icon]}"/></svg>`))
-
+function addIcons(scope){
+ scope.querySelectorAll('[data-icon]').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="${icons[a.dataset.icon]}"/></svg>`))
+}
+addIcons(document)
 const nav = [...document.querySelectorAll('nav a')]
 function mark(index){
   nav.forEach((a,i)=>{
@@ -58,10 +60,8 @@ function legacy(){
     location.replace('work.html#'+(key==='list'?'publications':key))
   }
 }
-if(page==='about'){
-  legacy()
-  addEventListener('hashchange',legacy)
-}
+if(page==='about')legacy()
+addEventListener('hashchange',()=>{if(page==='about')legacy()})
 mark(items.indexOf(page))
 
 // Keep the glass highlight aligned as the active link, viewport or font changes.
