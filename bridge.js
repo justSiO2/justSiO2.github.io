@@ -20,10 +20,10 @@
     if(page==='about'&&kind==='profile'){
       const intro=document.querySelector('#about .intro')
       if(html)intro.innerHTML=html
-    }else if(page==='news'&&kind==='news'){
+    }else if(kind==='news'){
       const line=document.createElement('a')
       line.href=link?item.url:'work.html'
-      line.innerHTML=`<time>${date}</time><span>${title}</span>`
+      line.innerHTML=`<time datetime="${escapeText(date)}">${escapeText(date)}</time><span>${title}</span>`
       news.append(line)
     }
    }else if(page==='blog'&&kind==='post'){
@@ -47,7 +47,7 @@
     inserts.get(group).append(card)
    }
   }
-  document.querySelector('.news')?.prepend(news)
+  if(page==='about'||page==='news')renderNews(news)
   for(const [group,nodes] of inserts)group.content.append(nodes)
   if(data)data.posts.sort((a,b)=>b[1].localeCompare(a[1]))
  }catch{

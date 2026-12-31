@@ -1,4 +1,7 @@
 const englishCopy = {
+  "查看全部 →": "View all →",
+  "2026.10": "Oct. 2026",
+  "2026.09": "Sep. 2026",
   "暂无公开文章。":"No public posts yet.",
   "暂无公开相册。":"No public albums yet.",
   "崔佳成": "Jiacheng Cui",

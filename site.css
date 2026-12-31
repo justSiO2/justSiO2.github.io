@@ -387,7 +387,17 @@ body[data-page=about] main{padding-bottom:52px}
 #viewer .original{position:absolute;top:-42px;left:0;color:#eee;padding:4px 12px;border:1px solid #ffffff55;border-radius:20px;font:15px/1.7 Georgia}
 
 #about section>h2{font-size:40px;margin:0 0 18px}
-.about-news{display:inline-block;margin-top:26px;font:italic 18px Georgia}
+.about-news{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 6px}
+.about-news h2{margin:0}
+.about-news a{font:italic 16px Georgia,var(--cn)}
+#about .news{border:0;padding:0;background:none}
+#about .news a{align-items:baseline;gap:16px;padding:11px 0;border-top:var(--line);line-height:1.6}
+#about .news time{width:88px}
+#about .news span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+ #about .news a{display:grid;gap:2px;font-size:15px}
+ #about .news time{width:auto;font-size:14px}
+}
 main.updates{max-width:960px}
 .updates .news{background:none;border:0;padding:0}
 .updates .news a{position:relative;align-items:baseline;gap:26px;padding:24px 0;border:0;font-size:16px;line-height:1.75}
