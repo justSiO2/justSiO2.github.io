@@ -115,7 +115,7 @@ dialog output{display:block;text-align:center;color:var(--forest);margin-top:10p
  }
 }
 .print span{font-size:15px}
-@keyframes hang{0%{opacity:0;transform:rotate(-10deg)}45%{opacity:1;transform:rotate(5deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(var(--angle))}}
+@keyframes hang{0%{transform:rotate(calc(var(--angle) - 3deg))}45%{transform:rotate(calc(var(--angle) + 1.5deg))}75%{transform:rotate(calc(var(--angle) - .5deg))}100%{transform:rotate(var(--angle))}}
 .frame,.print{animation-fill-mode:backwards}
 .frame:is(:hover,:focus-visible){transform:rotate(0) scale(1.035);z-index:1}
 .peg .print:is(:hover,:focus-visible){z-index:1}
@@ -419,3 +419,4 @@ main.updates{max-width:960px}
 html{scrollbar-gutter:stable}
 body>header nav a.active svg:not(.wire){animation:none}
 #section{display:contents}
+main[inert] .frame{animation:none}

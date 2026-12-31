@@ -425,26 +425,60 @@ watch(key=>{
     if(name===directory.href||name===directory.href+'index.html')return 'about'
     return items.find(id=>name===directory.href+id+'.html')
   }
-  async function mount(next,initial=false){
-    if(!initial){
-      host.querySelector('main').dispatchEvent(new Event('unmount'))
-      page=document.body.dataset.page=next
-      mark(items.indexOf(page))
-      document.title=sectionTemplates[page].title
-      host.innerHTML=sectionTemplates[page].body
-      addIcons(host)
-      window.scrollTo({top:0,behavior:'instant'})
+  let requested=page,revision=0,outgoing
+  function swapBody(next){
+    outgoing?.remove()
+    const old=host.querySelector('main')
+    old.dispatchEvent(new Event('unmount'))
+    // Keep the previous pixels in place while the new main fades in.
+    const blend=!still.matches && !scrollY && old.childElementCount && old.animate
+    if(blend){
+      const {left,top,width}=old.getBoundingClientRect()
+      old.inert=true
+      old.setAttribute('aria-hidden','true')
+      Object.assign(old.style,{position:'fixed',left:left+'px',top:top+'px',
+        width:width+'px',margin:'0',pointerEvents:'none'})
+      host.after(old)
+      outgoing=old
+      const fade=old.animate([{opacity:1},{opacity:0}],
+        {duration:170,easing:'ease-out',fill:'forwards'})
+      fade.onfinish=()=>{
+        old.remove()
+        if(outgoing===old)outgoing=null
+      }
     }
-    const main=host.querySelector('main')
+    page=document.body.dataset.page=next
+    document.title=sectionTemplates[page].title
+    host.innerHTML=sectionTemplates[page].body
+    addIcons(host)
+    window.scrollTo({top:0,behavior:'instant'})
+    if(blend)host.querySelector('main').animate([{opacity:0},{opacity:1}],
+      {duration:170,easing:'ease-out'})
+  }
+  async function mount(next,initial=false){
+    const ticket=++revision
+    requested=next
+    mark(items.indexOf(next))
+    const newsPage=next==='about'||next==='news'
+    const feedResult=publicItems()
+    // Collection templates have no visible content until their data arrives.
+    // Leave the current section intact and let the underline move immediately.
+    let rows=cached
+    if(!newsPage&&!rows){
+      rows=await feedResult
+      if(ticket!==revision)return
+    }
+    if(!initial)swapBody(next)
     window.publicData=structuredClone(baseData)
     if(page==='about')mountCover()
-    const render=page==='about'||page==='news'?mountNews():null
-    window.localizeContent(host)
-    const rows=await publicItems()
-    // A fast second click may have removed the section while the feed loaded.
-    if(!main.isConnected)return
+    const render=newsPage?mountNews():null
+    if(newsPage&&!rows){
+      window.localizeContent(host)
+      rows=await feedResult
+      if(ticket!==revision)return
+    }
     applyPublicItems(endpoint,page,rows,render)
-    if(!render)mountCollection(page)
+    if(!newsPage)mountCollection(page)
     window.localizeContent(host)
   }
   document.addEventListener('click',event=>{
@@ -464,7 +498,7 @@ watch(key=>{
   })
   addEventListener('popstate',()=>{
     const next=sectionFor(new URL(location.href))
-    if(next&&next!==page)mount(next)
+    if(next&&next!==requested)mount(next)
   })
   mount(page,true)
 })()
