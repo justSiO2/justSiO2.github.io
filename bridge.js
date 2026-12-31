@@ -62,7 +62,7 @@
   for(const name of scripts.filter(Boolean)){
     await new Promise(resolve=>{
      const s=document.createElement('script')
-     s.src=name+'.js'+(name==='gallery'?'?v=full1':'')
+     s.src=name+'.js'+(name==='gallery'?'?v=cord1':'')
      s.onload=s.onerror=resolve
      document.body.append(s)
     })

@@ -85,36 +85,40 @@ dialog output{display:block;text-align:center;color:var(--forest);margin-top:10p
 .folder:is(:hover,:focus-visible) img{transform:translateY(-14%) rotate(-10deg)}
 .folder:is(:hover,:focus-visible) img+img{transform:translateY(-7%) rotate(6deg)}
 .folder:is(:hover,:focus-visible) .file span{transform:perspective(440px) rotateX(-24deg)}
-.prints{padding-top:62px;row-gap:80px;overflow:hidden;padding-bottom:50px}
-.print{
- --angle:-1.7deg;--wood:#dab782;--edge-wood:#93653f;--grain:#f4d9ae;--spring:#756558;
- width:100%;transform-origin:50% -11px;cursor:zoom-in;
+.prints{position:relative;padding-top:62px;row-gap:80px;overflow:hidden;padding-bottom:50px}
+.prints .cord{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+ stroke:var(--cord,#978060);stroke-width:1.4;
 }
-.peg:nth-child(3n+2) .print{--angle:1.9deg}
-.peg:nth-child(3n) .print{--angle:-1deg}
-.peg{position:relative}
-.peg::before{content:'';position:absolute;top:-11px;left:-16%;width:132%;height:1.5px;background:#978060;pointer-events:none}
-.print::before,.print::after{
- content:'';position:absolute;top:-25px;width:10px;height:36px;
+.peg{
+ position:relative;--wood:#dab782;--edge-wood:#93653f;--grain:#f4d9ae;--spring:#756558;
+}
+.peg .print{
+ width:100%;cursor:zoom-in;transform-origin:50% 0;
+ translate:0 var(--drop,0px);rotate:var(--slope,0rad);transform:none;
+}
+.peg::before,.peg::after{
+ content:'';position:absolute;margin-top:-16px;width:10px;height:36px;z-index:2;transform-origin:50% 16px;
  border-radius:2px 2px 1px 1px;pointer-events:none;
  background:linear-gradient(transparent 39%,var(--spring) 40% 43%,#ffffff50 44% 46%,var(--spring) 47% 50%,transparent 51%),
  linear-gradient(90deg,var(--edge-wood),var(--grain) 18%,var(--wood) 32% 78%,var(--edge-wood));
  box-shadow:inset 0 1px #ffffff35,0 1px 0 var(--edge-wood),1px 2px 3px #0004;
 }
-.print::before{left:15%;transform:rotate(-6deg)}
-.print::after{right:15%;transform:rotate(5deg)}
+.peg::before{left:calc(16% - 5px);top:var(--pin-left,-11px);transform:rotate(calc(var(--left-angle,0rad) - 5deg))}
+.peg::after{right:calc(16% - 5px);top:var(--pin-right,-11px);transform:rotate(calc(var(--right-angle,0rad) + 5deg))}
 @media(prefers-reduced-motion:no-preference){
  .print{animation-name:pin-photo;animation-duration:.6s}
  @keyframes pin-photo{
-  from{opacity:0;transform:rotate(0)}
-  65%{transform:rotate(calc(var(--angle) * 1.35))}
-  to{opacity:1;transform:rotate(var(--angle))}
+  from{opacity:0;transform:scaleY(.94)}
+  65%{transform:scaleY(1.01)}
+  to{opacity:1;transform:none}
  }
 }
 .print span{font-size:15px}
 @keyframes hang{0%{opacity:0;transform:rotate(-10deg)}45%{opacity:1;transform:rotate(5deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(var(--angle))}}
 .frame,.print{animation-fill-mode:backwards}
-:is(.frame,.print):is(:hover,:focus-visible){transform:rotate(0) scale(1.035);z-index:1}
+.frame:is(:hover,:focus-visible){transform:rotate(0) scale(1.035);z-index:1}
+.peg .print:is(:hover,:focus-visible){transform:scale(1.035);z-index:1}
 body:has(#viewer[open]){overflow:hidden}
 #viewer{background:none;color:white;overflow:visible;width:92vw;max-width:1250px;max-height:none;padding:0}
 #viewer::backdrop{background:#091912eb;backdrop-filter:blur(7px);animation:fade .3s}
@@ -245,13 +249,13 @@ header .logo{white-space:nowrap}
 }
 [data-theme=dark] .collection :is(.frame,.print,.file){color:#bec5c2}
 [data-theme=dark] :is(.caption,.file span) svg{color:#87aa98}
-[data-theme=dark] .peg::before{background:var(--cord);height:1px}
+[data-theme=dark] .prints .cord{stroke-width:1.2}
 [data-theme=dark] .print{
   background:linear-gradient(145deg,#171b1c,var(--mount) 78%);
   box-shadow:inset 0 0 0 1px var(--metal),inset 0 2px #ffffff09;
   border-radius:3px;
 }
-[data-theme=dark] .print{--edge-wood:#392d21;--grain:#886e4a;--wood:#665035;--spring:#393833}
+[data-theme=dark] .peg{--edge-wood:#392d21;--grain:#886e4a;--wood:#665035;--spring:#393833}
 [data-theme=dark] :is(.print,.mat) img{outline:1px solid #0009;outline-offset:-1px}
 [data-theme=dark] .collection :is(.print,.caption,.file) small{color:#89968f}
 [data-theme=dark] .folder{--back:#202d27;--front:#14201b}

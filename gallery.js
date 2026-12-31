@@ -9,7 +9,41 @@ function folder([key,name,cn,ids]){
 function print(id,i){
   return `<div class="peg"><button class="print" style="--delay:${i*70}ms" data-index="${i}">${cover(id,album[4][i])}<span>${album[4][i]}<small>0${i+1}</small></span></button></div>`
 }
+// The cord is a quadratic Bézier. Use the same curve for clip positions,
+// local tangents and the angle between the two points holding each print.
+function hangPrints(wall){
+  const pegs=[...wall.querySelectorAll('.peg')]
+  const bounds=wall.getBoundingClientRect()
+  const width=bounds.width
+  if(!width||!pegs.length)return
+  const sag=Math.min(24,width*.027)
+  const height=x=>4*sag*(x/width)*(1-x/width)
+  const tilt=x=>Math.atan(4*sag/width*(1-2*x/width))
+  const positions=pegs.map(peg=>peg.getBoundingClientRect())
+  const paths=[]
+  positions.forEach(({left,top,width:w},i)=>{
+    const x=left-bounds.left
+    const a=x+w*.16,b=x+w*.84
+    const level=-11-sag*.5
+    const y=top-bounds.top+level
+    if(!i||top!==positions[i-1].top)
+      paths.push('M0 '+y+' Q'+width/2+' '+(y+2*sag)+' '+width+' '+y)
+    const css=pegs[i].style
+    css.setProperty('--pin-left',level+height(a)+'px')
+    css.setProperty('--pin-right',level+height(b)+'px')
+    css.setProperty('--left-angle',tilt(a)+'rad')
+    css.setProperty('--right-angle',tilt(b)+'rad')
+    css.setProperty('--drop',level+11+(height(a)+height(b))/2+'px')
+    css.setProperty('--slope',Math.atan((height(b)-height(a))/(b-a))+'rad')
+  })
+  wall.querySelector('.cord path').setAttribute('d',paths.join(' '))
+}
+const cordObserver=new ResizeObserver(entries=>{
+  const wall=entries[0]?.target.closest('.prints')
+  if(wall?.isConnected)hangPrints(wall)
+})
 watch(key=>{
+  cordObserver.disconnect()
   if(viewer.open)viewer.close()
   album=albums.find(a=>a[0]===key)
   if(!albums.length){
@@ -17,7 +51,13 @@ watch(key=>{
   }else if(!album){
     display('Gallery','<h1>Gallery</h1><div class="folders">'+albums.map(folder).join('')+'</div>')
   }else{
-    display(album[1],`<a href="gallery.html">← All albums</a><h1>${album[1]} <small>${album[3].length} photos</small></h1><div class="prints">${album[3].map(print).join('')}</div>`)
+    display(album[1],`<a href="gallery.html">← All albums</a><h1>${album[1]} <small>${album[3].length} photos</small></h1><div class="prints"><svg class="cord" aria-hidden="true"><path fill="none"/></svg>${album[3].map(print).join('')}</div>`)
+    const wall=main.querySelector('.prints')
+    if(wall.querySelector('.peg')){
+      hangPrints(wall)
+      cordObserver.observe(wall)
+      wall.querySelectorAll('.peg').forEach(peg=>cordObserver.observe(peg))
+    }
   }
 })
 function slide(step){
