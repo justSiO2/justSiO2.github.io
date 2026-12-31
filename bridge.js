@@ -16,11 +16,11 @@
    const {id,kind,html,date}=item
    const title=escapeText(item.title),category=escapeText(item.category)
    const link=item.url.startsWith('https://')?escapeText(item.url):''
-   if(page==='home'){
-    if(kind==='profile'){
-      const intro=document.querySelector('#about section>div:first-child')
+   if(page==='about'||page==='news'){
+    if(page==='about'&&kind==='profile'){
+      const intro=document.querySelector('#about .intro')
       if(html)intro.innerHTML=html
-    }else if(kind==='news'){
+    }else if(page==='news'&&kind==='news'){
       const line=document.createElement('a')
       line.href=link?item.url:'work.html'
       line.innerHTML=`<time>${date}</time><span>${title}</span>`
@@ -58,11 +58,11 @@
   }
  }finally{
   clearTimeout(timer)
-  if(page==='home')window.localizeContent?.(document.querySelector('main'))
+  if(page==='about'||page==='news')window.localizeContent?.(document.querySelector('main'))
   for(const name of scripts.filter(Boolean)){
     await new Promise(resolve=>{
      const s=document.createElement('script')
-     s.src=name+'.js'+(name==='gallery'?'?v=cord1':'')
+     s.src=name+'.js'+(name==='gallery'?'?v=sway1':'')
      s.onload=s.onerror=resolve
      document.body.append(s)
     })
