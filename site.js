@@ -67,9 +67,19 @@ mark(items.indexOf(page))
 // Keep the glass highlight aligned as the active link, viewport or font changes.
 const bar=document.querySelector('header')
 const rail=bar.querySelector('nav')
+let previousLink
 function positionLens(){
   const link=rail.querySelector('.active')
   if(!link)return
+  const line=rail.querySelector('.nav-line')
+  const current=line.getBoundingClientRect()
+  const target=link.getBoundingClientRect()
+  const distance=Math.abs(target.left+target.width/2-current.left-current.width/2)
+  // Ease back less on long jumps so the overshoot stays within a few pixels.
+  const bounce=previousLink && previousLink!==link && distance>1
+    ? Math.min(.2,1.4/Math.sqrt(distance)) : 0
+  rail.style.setProperty('--rebound',String(1+bounce))
+  previousLink=link
   rail.style.setProperty('--x',link.offsetLeft+'px')
   rail.style.setProperty('--w',link.offsetWidth+'px')
 }
