@@ -40,7 +40,7 @@ const links = items.map((id,i)=>{
   const title = ['About','News','Work','Experience','Blog','Gallery'][i]
   return `<a href="${url}" data-icon="${icon}">${title}</a>`
 })
-document.querySelector('nav').innerHTML=links.join('')
+document.querySelector('nav').innerHTML=links.join('')+'<span class="nav-line" aria-hidden="true"></span>'
 document.querySelectorAll('[data-icon]').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="${icons[a.dataset.icon]}"/></svg>`))
 
 const nav = [...document.querySelectorAll('nav a')]

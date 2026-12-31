@@ -297,8 +297,8 @@ header>div{width:100%;height:64px;padding:0 clamp(16px,3vw,40px);text-shadow:0 0
 header nav{position:relative;isolation:isolate;gap:clamp(1px,1vw,16px)}
 header nav a{padding:0 12px;line-height:40px}
 header nav a.active{font-weight:500;text-decoration:none;color:var(--forest)}
-header nav::before{
- content:'';position:absolute;left:0;bottom:1px;pointer-events:none;
+header .nav-line{
+ position:absolute;left:0;bottom:1px;pointer-events:none;
  height:1.5px;width:var(--w,0px);transform:translateX(var(--x,0px)) scaleX(.73);
  background:var(--forest)
 }
@@ -323,9 +323,9 @@ body>header .preferences button:hover,html[data-theme=dark] header .preferences 
 }
 @media(max-width:365px){header nav a{padding:0 3px}header .logo{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){
- nav.ready::before{transition:transform .3s ease-out,width .32s ease}
+ nav.ready .nav-line{transition:transform .3s ease-out,width .32s ease}
  header :is(a,button),.actions a{transition:background-color .22s,color .22s,transform .18s}
- header :is(a,button):not(#theme):active,.actions a:active{transform:scale(.94)}
+ .actions a:active{transform:scale(.94)}
  :is(header,.actions,.meta,.frame,.folder) svg:not(.wire){transform-origin:center;transform-box:fill-box}
  :is(.logo,[data-icon],.frame,.folder):is(:hover,:focus-visible) svg:not(.wire){animation:iconRise .52s ease}
  :is([data-icon=file],[data-icon=news],[data-icon=experience]):is(:hover,:focus-visible) svg:not(.wire){animation-name:iconTilt}
@@ -412,4 +412,19 @@ main.updates{max-width:960px}
  .updates .news span{padding-left:0}
  .updates time{font-size:14px}
  #about section>h2{font-size:32px;margin-bottom:10px}
+}
+
+
+/* Keep the glass bar steady across documents and move only the active line. */
+html{scrollbar-gutter:stable}
+body>header nav a.active svg:not(.wire){animation:none}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  body>header{view-transition-name:topbar}
+  header .nav-line{view-transition-name:nav-line}
+  ::view-transition-group(root){animation-duration:160ms}
+  ::view-transition-group(topbar){animation:none;z-index:1}
+  ::view-transition-old(topbar),::view-transition-old(nav-line){display:none}
+  ::view-transition-new(topbar),::view-transition-new(nav-line){animation:none;mix-blend-mode:normal}
+  ::view-transition-group(nav-line){z-index:2;animation-duration:240ms;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
 }
